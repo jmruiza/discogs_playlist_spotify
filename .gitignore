@@ -1,0 +1,33 @@
+# .gitignore para discogs_spotify
+# Entornos virtuales de Python
+env/
+.venv/
+venv/
+ENV/
+
+# Archivos de configuración de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos de caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos de logs y bases de datos
+*.log
+*.sqlite3
+
+# Archivos de usuario de VSCode
+.vscode/
+
+# Archivos de sistema
+.DS_Store
+
+# Otros archivos temporales
+*.swp
+*.swo
+
+# Ejemplo de archivo de entorno
+!env.example
