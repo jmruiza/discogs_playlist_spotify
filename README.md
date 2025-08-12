@@ -67,9 +67,44 @@ You can adjust the script to, for example:
 - Limit by decade (e.g., only 70s–80s)
 - Build several themed playlists (rock, compilations, national, etc.)
 
+
+## Best Tracks Flow (from your vinyl CSV)
+
+This script allows you to create a playlist with the best tracks from your vinyl collection, optimizing for listening flow and track features.
+
+### Requirements
+
+- Python 3.9 or higher
+- Dependencies: spotipy, pandas, python-dotenv, numpy
+
+### Quick Setup
+
+1. Create a `.env` file next to the script with:
+   ```ini
+   SPOTIPY_CLIENT_ID=...
+   SPOTIPY_CLIENT_SECRET=...
+   SPOTIPY_REDIRECT_URI=http://localhost:9090/callback
+   ```
+2. Run (example):
+   ```bash
+   python spotify_best_tracks_flow.py \
+     --csv ./your-collection.csv \
+     --playlist-name "Best Tracks – Flow (YourName)" \
+     --public false
+   ```
+
+### What it does
+
+- Selects 1 track per album, scoring by Popularity + Danceability + Energy + Valence.
+- Orders the set for a pleasant flow: warm-up → peak → cooldown.
+- Generates a CSV report with the added tracks and their features.
+
+---
+
 ## Project Structure
 
 - `spotify_playlist_from_vinyls.py`: Main script to generate the playlist.
+- `spotify_best_tracks_flow.py`: Script to generate a playlist with the best tracks flow.
 - `env.example`: Example environment variables file.
 - `.gitignore`: Git exclusions.
 

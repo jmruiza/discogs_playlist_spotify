@@ -31,3 +31,8 @@ __pycache__/
 
 # Ejemplo de archivo de entorno
 !env.example
+
+# Pycharm Files
+.idea/
+env
+.cache
