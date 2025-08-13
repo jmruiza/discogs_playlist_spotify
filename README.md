@@ -68,6 +68,7 @@ You can adjust the script to, for example:
 - Build several themed playlists (rock, compilations, national, etc.)
 
 
+
 ## Best Tracks Flow (from your vinyl CSV)
 
 This script allows you to create a playlist with the best tracks from your vinyl collection, optimizing for listening flow and track features.
@@ -80,24 +81,30 @@ This script allows you to create a playlist with the best tracks from your vinyl
 ### Quick Setup
 
 1. Create a `.env` file next to the script with:
-   ```ini
-   SPOTIPY_CLIENT_ID=...
-   SPOTIPY_CLIENT_SECRET=...
-   SPOTIPY_REDIRECT_URI=http://localhost:9090/callback
-   ```
+    ```ini
+    SPOTIPY_CLIENT_ID=...
+    SPOTIPY_CLIENT_SECRET=...
+    SPOTIPY_REDIRECT_URI=http://localhost:9090/callback
+    ```
 2. Run (example):
-   ```bash
-   python spotify_best_tracks_flow.py \
-     --csv ./your-collection.csv \
-     --playlist-name "Best Tracks – Flow (YourName)" \
-     --public false
-   ```
+    ```bash
+    python spotify_best_tracks_flow.py \
+       --csv ./your-collection.csv \
+       --playlist-name "Best Tracks – Flow (YourName)" \
+       --public false
+    ```
 
-### What it does
+### How it works
 
-- Selects 1 track per album, scoring by Popularity + Danceability + Energy + Valence.
-- Orders the set for a pleasant flow: warm-up → peak → cooldown.
-- Generates a CSV report with the added tracks and their features.
+- For each album in your CSV, the script selects the "best" track using a mix of:
+   - Spotify track popularity
+   - Danceability, Energy, Valence (audio features)
+- Audio features are retrieved in batches of up to 100 tracks per request to optimize API usage and avoid rate limits.
+- If an error occurs while fetching audio features (e.g., network or API issues), the script logs the error and continues processing, ensuring robustness.
+- Null or missing features are filtered out to avoid scoring issues.
+- Tracks are scored and the best per album is selected using a weighted formula: 0.55*popularity + 0.25*danceability + 0.15*energy + 0.05*valence.
+- The playlist is ordered for a pleasant flow: warm-up → peak → cooldown.
+- A CSV report is generated with the added tracks and their features.
 
 ---
 
